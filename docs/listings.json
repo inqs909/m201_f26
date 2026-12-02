@@ -1,5 +1,14 @@
 [
   {
+    "listing": "/rcode.html",
+    "items": [
+      "/rcode/cat_stats.html",
+      "/rcode/regression.html",
+      "/rcode/logistic.html",
+      "/rcode/num_stats.html"
+    ]
+  },
+  {
     "listing": "/lectures.html",
     "items": [
       "/lectures/1a.html",
@@ -28,12 +37,9 @@
     ]
   },
   {
-    "listing": "/rcode.html",
+    "listing": "/index.html",
     "items": [
-      "/rcode/cat_stats.html",
-      "/rcode/regression.html",
-      "/rcode/logistic.html",
-      "/rcode/num_stats.html"
+      "/posts/1.html"
     ]
   }
 ]
