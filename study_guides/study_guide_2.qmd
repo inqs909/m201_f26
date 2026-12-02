@@ -171,22 +171,6 @@ which $\hat\beta_0$ and $\hat\beta_1$ are estimates for $\beta_0$ and $\beta_1$,
 
 Using the rounded lecture equation,
 
-# Final exam preparation checklist
-
-- I can identify a population parameter and distinguish it from a sample estimate.
-- I can choose the correct coefficient, pairwise contrast, or overall model test for a question.
-- I can state $H_0$ and $H_A$ and include adjustment variables when relevant.
-- I can compare ordinary or scientific-notation p-values with the stated $\alpha$.
-- I can make a decision and write a cautious population conclusion in context.
-- I can use a matching interval and identify whether the null value is zero or one.
-- I can interpret linear coefficients, logistic coefficients, odds ratios, and group probabilities on their correct scales.
-- I can identify reference groups and the direction of a difference or ratio.
-- I can explain why an overall significant test does not mean all pairs differ.
-- I can use adjusted p-values and explain why multiple testing raises false positive risk.
-- I can explain Type I error, Type II error, power, and the effect of sample size.
-- I can explain Simpson's paradox and distinguish adjusted from pooled associations.
-- I can recognize model-condition concerns, residual patterns, leverage, and influence.
-- I can distinguish statistical significance, practical importance, generalizability, and causation.
 
 **Scope:** These materials review the three supplied lectures. They are preparation materials, not a claim about the exact questions or weighting on the instructor's exam.
 $$

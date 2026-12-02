@@ -1,6 +1,6 @@
 ---
-title: "Exam 2 Study Guide"
-subtitle: "Regression and Sampling Distributions"
+title: "Exam 3 Study Guide"
+subtitle: "Inference"
 format:
   html:
     toc: true
@@ -14,9 +14,167 @@ date: last-modified
 
 Use this study guide as a highlight of main topics to study for the exam. However, you will be required to know more details than provided here. The questions are examples, and the exam may contain other types of questions not listed in the guide. **The exam will mainly cover topics from Week 13-15: Inference.** 
 
-# Review 1: Statistical inference 
+## Essential Topics From Exam 2
 
-## The vocabulary behind inference
+### Simple linear regression
+
+#### Major definitions
+
+**Simple linear regression** models the mean of a numerical outcome using one predictor. An **intercept** is the expected outcome value when the predictor equals zero. A **slope** is the change in the expected outcome value associated with a one-unit increase in the predictor.
+
+$$
+\hat Y=\hat\beta_0+\hat\beta_1X.
+$$
+
+| Quantity | Interpretation |
+|:--|:--|
+| $\hat\beta_0$ | Estimated expected outcome value when $X=0$; measured in outcome units |
+| $\hat\beta_1$ | Estimated change in expected outcome value for a one-unit increase in $X$; measured in outcome units per predictor unit |
+
+**Interpretation template:** “As the [predictor] increase by 1 [predictor unit], the expected [outcome] [increase/decrease] by an average [$\hat\beta_1$] [outcome units].”
+
+#### Worked example: penguin body mass
+
+$$
+\widehat{\text{body mass}}=-5872.09+50.15(\text{flipper length}),
+$$
+
+with body mass in grams and flipper length in millimeters.
+
+**Slope:** As flipper length increases by 1 millimeters, the *expected* body mass increases by an *average* of **50.15** grams.
+
+**Intercept:** When flipper length is 0 millimeters, the expected body mass is $-5872.09$ g. This has no useful biological interpretation because 0-mm flippers are outside the relevant observed range, and negative body mass is impossible. An intercept can still be needed to position the fitted line even when its real-world interpretation is not useful.
+
+**Prediction:** at a flipper length of 200 mm,
+
+$$
+\hat Y=-5872.09+50.15(200)=4157.91\text{ g}.
+$$
+
+The expected body mass of penguins with a 200-mm flipper is 4,157.91 g.
+
+
+#### Interpolation and extrapolation
+
+**Interpolation** predicts at predictor values within the range represented by the data. **Extrapolation** predicts beyond that range. A relationship observed over one range may not continue outside it.
+
+For example, **suppose** a study observes flipper lengths from 175 to 230 mm. Predicting at 200 mm is interpolation; predicting at 260 mm is extrapolation. These bounds are illustrative, not a reported range from the lectures.
+
+### Simple logistic regression
+
+#### Major definitions: probability, odds, and log odds
+
+**Logistic regression** models the probability of a specified event for a binary outcome. A **binary outcome** has two possible values, coded here as $Y=1$ for the event and $Y=0$ for its alternative. In the lectures, the event is **having heart disease**.
+
+Let $p=P(Y=1\mid X)$.
+
+| Quantity | Definition | Example when $p=0.80$ |
+|:--|:--|:--|
+| **Probability** | Chance of the event, from 0 to 1 | 0.80, or 80% |
+| **Odds** | Event probability divided by non-event probability: $p/(1-p)$ | $0.80/0.20=4$, or 4 to 1 |
+| **Log odds / logit** | Natural logarithm of the odds: $\log[p/(1-p)]$ | $\log(4)\approx1.386$ |
+| **Linear predictor, $\eta$** | The coefficient-weighted sum, such as $\beta_0+\beta_1X$ | A log-odds value, not a probability |
+| **Odds ratio (OR)** | Odds under one condition divided by odds under the comparison condition | OR = 2 means twice the odds |
+
+The lecture notation $lo(\text{disease})$ means the log odds of having heart disease. This guide uses the equivalent logit notation.
+
+#### Three equivalent forms of the model
+
+
+The logistic regression model:
+
+$$
+\log\left(\frac{p}{1-p}\right)=lo(p)=\beta_0+\beta_1X,
+$$
+
+with its estimated form:
+$$
+lo(\hat p)=\hat\beta_0+\hat\beta_1X
+$$
+
+which $\hat\beta_0$ and $\hat\beta_1$ are estimates for $\beta_0$ and $\beta_1$, respectively. 
+
+#### Interpreting coefficients
+
+| Quantity | Interpretation |
+|:--|:--|
+| $\hat\beta_0$ | Expected log odds of the event when $X=0$ |
+| $\hat\beta_1$ | Change in the expected log odds for a one-unit increase in $X$ |
+| $e^{\hat\beta_1}$ | Factor multiplying the expected odds for a one-unit increase in $X$ |
+
+**Interpretation template:** “As the [predictor] increases by 1 [predictor unit], the expected odds of [event] [increase/decreases] by an average factor of [$OR = e^{\hat\beta_1}$].”
+
+
+
+#### Worked example: age and heart disease
+
+Using the rounded lecture equation,
+
+
+## Group models: categorical predictors
+
+### Major definitions and coding
+
+| Term | Definition |
+|:--|:--|
+| **Categorical predictor** | A predictor describing categorical groups, such as species or a stress-test category. |
+| **Reference category / baseline** | The group against which the displayed categorical coefficients are compared. |
+| **Dummy / indicator variable** | A variable equal to 1 for belonging to a specified category and 0 otherwise. |
+| **Group model** | A model in which categorical predictors describe differences among group means or group event probabilities. |
+
+For three penguin species with **Adelie as the reference**, define $D_C$ for Chinstrap and $D_G$ for Gentoo:
+
+| Species | $D_C$ | $D_G$ |
+|:--|--:|--:|
+| Adelie (reference) | 0 | 0 |
+| Chinstrap | 1 | 0 |
+| Gentoo | 0 | 1 |
+
+The pair $(1,1)$ is invalid for a single penguin's species. With an intercept, including all $C$ indicators would be redundant because their sum is always 1.
+
+#### Linear group model: differences in mean body mass
+
+The lecture's rounded model is
+
+$$
+\widehat{\text{body mass}}=3706+26.92D_C+1386.27D_G.
+$$
+
+| Model component | Interpretation |
+|:--|:--|
+| Intercept = 3,706 | Expected body mass of Adelie penguins is 3,706 g. |
+| Chinstrap coefficient = 26.92 | The expected body mass is on average 26.92 g higher for Chinstrap than Adelie. |
+| Gentoo coefficient = 1,386.27 | The expected body mass is on average 1,386.27 g higher for Gentoo than Adelie. |
+
+**The coefficients are differences from the reference, not the other groups' means.** Insert each group's indicator values:
+
+| Species | Fitted mean body mass |
+|:--|--:|
+| Adelie | 3,706.00 g |
+| Chinstrap | $3706+26.92=3732.92$ g |
+| Gentoo | $3706+1386.27=5092.27$ g |
+
+
+
+
+#### Logistic group model: ratios of odds
+
+For the heart-disease example, let $D_F$ indicate a fixed defect and $D_R$ indicate a reversible defect. The reference is **normal stress-test results**, and the event remains **having heart disease**.
+
+$$
+lo(p)=-1.233+1.926D_F+2.415D_R.
+$$
+
+
+The odds of having heart disease is **expected** to be 6.86 times higher, on **average**, for a patient who has a fixed defect than a patient who is normal.
+
+
+The odds of having heart disease is **expected** to be 11.19 times higher, on **average** for a patient who has a reversible defect than a patient who is normal.
+
+
+## Statistical Inference 
+
+### The vocabulary behind inference
 
 | Term | Meaning | Example |
 |:--|:--|:--|
@@ -33,7 +191,7 @@ Use this study guide as a highlight of main topics to study for the exam. Howeve
 | Standard error (SE) | Estimated spread of an estimator's sampling distribution | Uncertainty in the estimated body-mass slope |
 
 
-## Null and alternative hypotheses
+### Null and alternative hypotheses
 
 The **null hypothesis** is a precise benchmark tested against the data. It need not be a claim the researcher personally believes. The **alternative hypothesis** describes the departure the study seeks evidence for. Write hypotheses about population quantities, not the observed estimate.
 
@@ -45,17 +203,15 @@ The **null hypothesis** is a precise benchmark tested against the data. It need 
 
 For one-sided tests, calculations usually use the null boundary, here zero. Choose the direction before seeing the results. A slope of zero means no **association represented by that slope**. 
 
-In multiple regression, include the adjustment: “No association between body mass and flipper length **after adjusting for species**.” A categorical predictor with several levels requires an overall test to assess the predictor as a whole.
+### P-values, significance levels, and decisions
 
-## P-values, significance levels, and decisions
+A **p-value** is the probability, given the null hypothesis, of obtaining a test statistic at least as extreme as the observed one, or more extreme.
 
-A **p-value** is the probability, assuming the null hypothesis and the test's assumptions, of obtaining a test statistic at least as extreme as the observed one in the direction or directions specified by the alternative.
-
-The **significance level**, $\alpha$, is a threshold selected in advance. It controls the Type I error rate: the probability of rejecting a true null hypothesis under the test conditions. It is not the probability that a particular rejection is wrong.
+The **significance level**, $\alpha$, is a threshold selected in advance. It controls the Type I error rate: the probability of rejecting the null hypothesis, given that it is true. It is not the probability that a particular rejection is wrong.
 
 | Comparison | Decision | Appropriate wording |
 |:--|:--|:--|
-| $p<\alpha$ | **Reject $H_0$** | There is sufficient evidence for the alternative in context. |
+| $p<\alpha$ | **Reject $H_0$** | There is sufficient evidence for the alternative hypothesis. |
 | $p>\alpha$ | **Fail to reject $H_0$** | There is insufficient evidence for the alternative in context. |
 
 
@@ -63,30 +219,8 @@ The **significance level**, $\alpha$, is a threshold selected in advance. It con
 **Rejecting** does not prove the alternative, rule out all chance explanations, or establish causation. **Failing to reject** does not establish that the null is true, that there is no effect, or that an observed pattern is entirely random.
 
 
-## Confidence intervals
 
-A **95% confidence procedure** captures the true population parameter in 95% of intervals over repeated applications under its assumptions. For a reported interval, say: “We are 95% confident that the population slope is between 30 and 50 grams per millimeter.”
-
-The interval describes uncertainty about a **parameter**. It does not say that 95% of individual outcomes lie in that interval or that there is a 95% frequentist probability that the fixed parameter lies in the already calculated interval.
-
-| Change, with other relevant factors held fixed | Expected effect on interval width |
-|:--|:--|
-| Larger sample size | Narrower |
-| Greater variability | Wider |
-| Higher confidence level, such as 99% rather than 95% | Wider |
-
-For a two-sided test, a matching confidence interval gives the same decision as the test when they use the same method and level: a 95% interval corresponds to $\alpha=0.05$.
-
-| Quantity reported | Null value for no effect | Interpretation of exclusion |
-|:--|:--|:--|
-| Linear regression coefficient | 0 | Evidence of a nonzero coefficient |
-| Difference between group means | 0 | Evidence of different population means |
-| Logistic coefficient on the log-odds scale | 0 | Evidence of a nonzero coefficient |
-| Odds ratio | 1 | Evidence that the population odds differ |
-
-A 90% interval does not automatically answer a two-sided test at $\alpha=0.05$. Different methods, such as Wald tests and profile-likelihood intervals, can also disagree near a threshold; match the method specified in the question.
-
-## Read a coefficient table
+### Read a coefficient table
 
 | R output label | What it tells you |
 |:--|:--|
@@ -100,29 +234,12 @@ A 90% interval does not automatically answer a two-sided test at $\alpha=0.05$. 
 
 An intercept p-value tests the intercept, not the predictor. In exponentiated logistic output, the coefficient test of zero becomes an odds-ratio test of one. Read the reported scale carefully.
 
-## Linear regression: effect size and inference
-
-For a simple linear model, the population conditional mean is
-
-$$E(Y\mid X)=\beta_0+\beta_1X.$$
-
-The slope describes the expected change in the mean outcome for a one-unit increase in the predictor. Include units, direction, and any adjustment in your interpretation.
-
-```text
-Linear model: body_mass ~ flipper_len
-Outcome: grams; predictor: millimeters. Residual df = 148.
-
-term          estimate std.error statistic  p.value conf.low conf.high
-flipper_len      40.00      5.00      8.00 3.31e-13    30.12     49.88
-
-Confidence level: 0.95
-```
 
 **Worked interpretation:** Test $H_0:\beta_{\text{flipper}}=0$ against $H_A:\beta_{\text{flipper}}\ne0$. At $\alpha=0.05$, reject because `3.31e-13` is far below 0.05. A one-millimeter increase in flipper length is associated with an estimated **40-gram higher mean body mass**. The 95% interval is 30.12 to 49.88 grams per millimeter. This is an association, not a causal conclusion about lengthening flippers.
 
 A statistically significant result can be too small to matter in practice. A nonsignificant estimate can still be large and imprecise. Assess the estimated effect and its interval as well as the p-value.
 
-## Logistic regression: probability, odds, and odds ratios
+### Logistic regression: probability, odds, and odds ratios
 
 Logistic regression models a binary outcome. With $p=P(Y=1\mid X)$,
 
@@ -156,9 +273,9 @@ Confidence level: 0.95. Wald confidence interval.
 
 Useful mental interpretations: OR = 1.20 means 20% higher odds; OR = 0.75 means 25% lower odds; OR = 0.50 means half the odds. These are changes in odds, not percentage-point changes in probability.
 
-# Review 2: Group model inference (Lecture 11)
+## Group model Inference
 
-## Reference groups and dummy variables
+### Reference groups and dummy variables
 
 With an intercept, a categorical predictor with $k$ levels normally uses $k-1$ indicator, or dummy, variables. For three species with A as the reference,
 
@@ -174,7 +291,7 @@ If the printed coefficients are 300, 100, and 120, the fitted means are 300 for 
 
 In logistic regression, the same dummy-variable structure describes differences in **log odds**. Exponentiating gives odds ratios relative to the reference group.
 
-## Overall tests: full versus reduced models
+### Overall tests: full versus reduced models
 
 An **omnibus**, or overall, test asks whether the group predictor contributes to the model as a whole.
 
@@ -193,7 +310,7 @@ For group probabilities, replace the means with population event probabilities. 
 
 Rejection means **at least one pair differs**. It does not establish that every pair differs or identify the differing pairs. Failure to reject does not establish equality.
 
-## Read an ANOVA table
+### Read an ANOVA table
 
 | Column or row | Meaning |
 |:--|:--|
@@ -218,7 +335,7 @@ Residuals 57 142500  2500.0
 
 At $\alpha=0.05$, reject equality of the three population mean activity times. At least two species have different means. This table alone does not tell us which species differ.
 
-## Read a logistic likelihood-ratio test
+### Read a logistic likelihood-ratio test
 
 The LRT compares nested models, meaning the reduced model can be obtained by setting selected full-model coefficients to zero. Compare models fit to the **same observations** with the same response and likelihood family.
 
@@ -233,7 +350,7 @@ Adding parameters can improve fit even when they do not represent a population e
 
 For four chest-pain categories, the overall test jointly tests the three group coefficients. One category's coefficient p-value tests that category against the reference; it does not replace the overall test of the four-category predictor.
 
-## Estimated marginal means and post-hoc comparisons
+### Estimated marginal means and post-hoc comparisons
 
 `emmeans` output summarizes model-based means or probabilities. In a model containing only one group predictor, these match the fitted group means or proportions. In a model with other predictors, they are model-based summaries evaluated or averaged according to the stated settings.
 
@@ -248,7 +365,7 @@ For four chest-pain categories, the overall test jointly tests the three group c
 
 A logistic pairwise result can be an odds ratio even when the preceding group summary reports probabilities. Do not read an odds ratio as a difference between probabilities. For a contrast, use the contrast's own interval or p-value; overlap of two separate group intervals is not the pairwise test.
 
-## Multiple testing and family-wise error
+### Multiple testing and family-wise error
 
 A **Type I error** is rejecting a true null. The **family-wise error rate (FWER)** is the probability of at least one Type I error across a specified family of tests. Testing more hypotheses without adjustment increases opportunities for false positives.
 
@@ -262,24 +379,15 @@ Compare an **already adjusted p-value** directly with the family significance le
 
 In the lectures' workflow, start with the overall model test and use adjusted post-hoc tests to identify pairs after rejection. The omnibus test alone does **not** generally control FWER for a later collection of unadjusted pairwise tests. Multiplicity adjustments can reduce power; that is part of their tradeoff.
 
-# Review 3: Inference and beyond (Lecture 12)
+## Special Topics
 
-## Multiple regression and adjusted associations
 
-In a model with several predictors, a coefficient describes an association **holding the other included predictors fixed**. For a body-mass model with flipper length and species, a flipper-length coefficient of 28 means an estimated 28-gram increase in mean mass per millimeter **for penguins of the same species**.
-
-The adjusted test is $H_0:\beta_{\text{flipper}}=0$ versus $H_A:\beta_{\text{flipper}}\ne0$, conditional on species. A group coefficient compares that category with the reference at the same flipper length.
-
-For logistic regression with blood pressure and chest-pain type, an OR of 1.02 per mmHg means approximately 2% higher odds of the modeled event per mmHg **holding chest-pain type fixed**. It does not mean an increase of 0.02 in event probability.
-
-Adjustment can change an estimate, its direction, its standard error, or its p-value. An adjusted model is still an observational association unless the study design and other causal assumptions justify more. Controlling for measured variables does not guarantee that all confounding is removed.
-
-## Type I error, Type II error, and power
+### Type I error, Type II error, and power
 
 | Truth in the population | Reject $H_0$ | Fail to reject $H_0$ |
 |:--|:--|:--|
 | $H_0$ is true | Type I error: false positive | Correct decision |
-| $H_0$ is false | Correct detection | Type II error: false negative |
+| $H_0$ is false | Correct decision | Type II error: false negative |
 
 **Power** is the probability of rejecting a false null for a specified true effect and study design. Power = $1-P(\text{Type II error})$. The symbol $\beta$ is sometimes used for the Type II error rate; this is a different use of the symbol from regression coefficients $\beta_j$.
 
@@ -290,33 +398,29 @@ Adjustment can change an estimate, its direction, its standard error, or its p-v
 | Less variability | Higher |
 | Smaller significance level, such as 0.01 rather than 0.05 | Lower |
 
-Eighty percent power means that, if the specified alternative and assumptions hold, about 80% of repeated studies would reject the null. It is not the probability that the alternative is true. A low-power study can miss an important effect.
+Eighty percent power means that, if the specified alternative and assumptions are true, about 80% of repeated studies would reject the null. It is not the probability that the alternative is true. A low-power study can miss an important effect.
 
 Lowering $\alpha$ reduces false positive risk and typically increases false negative risk, other factors fixed. Increasing sample size can reduce Type II error at the chosen $\alpha$; it does not by itself change that chosen Type I error threshold.
 
-## Simpson's paradox
+### Simpson's paradox
 
 **Simpson's paradox** occurs when a trend within groups disappears or reverses after combining groups. The lecture example compares bill depth and flipper length, first pooled and then by penguin species.
 
-Imagine a negative pooled slope but positive slopes within each species. Species differ in both their typical bill depths and typical flipper lengths. Mixing those groups changes the pattern. The pooled association and the within-species association answer different questions.
 
-When a third variable matters, examine the study design and the scientific question before deciding how to adjust. A reversal alone does not identify a causal effect or establish that one analysis must be wrong.
-
-## Model conditions: distinguish linear and logistic models
+### Model conditions: distinguish linear and logistic models
 
 | Condition | Linear regression | Binomial logistic regression |
 |:--|:--|:--|
 | Form of relationship | Conditional mean is linear in the modeled predictor terms | Log odds are linear in the modeled predictor terms; probability need not be linear |
-| Independence | Errors / observations are independent as required by the design | Observations or binomial units are independent as required by the design |
-| Probability model | Normal errors support classical exact small-sample t and F inference | Binary or binomial response conditional on predictors |
+| Independence | Observations are independent as required by the design | Observations or binomial units are independent as required by the design |
+| Probability model | Residuals are normally distributed | Binary or binomial response conditional on predictors |
 | Variance | Classical standard errors assume constant error variance | Bernoulli variance is $p(1-p)$; constant raw-response variance is not assumed |
 | Multiple predictors | Severe multicollinearity can make individual coefficients imprecise | The same concern applies |
 
-It is not necessary for each predictor or the raw outcome to be normally distributed in linear regression. The normality condition concerns **errors conditional on predictors**. Residuals are observed estimates of those unobserved errors.
 
 **Multicollinearity** means predictors contain strongly overlapping information. It can inflate coefficient standard errors and make individual estimates unstable. It does not mean that predictors are associated with the outcome or that the outcome must be normal.
 
-## Residuals and diagnostics
+### Residuals and diagnostics
 
 A raw residual is $r_i=y_i-\hat y_i$. A positive residual means the observed outcome is above the fitted value: the model underpredicted that observation. A negative residual means the model overpredicted it.
 
@@ -329,15 +433,11 @@ A raw residual is $r_i=y_i-\hat y_i$. A positive residual means the observed out
 | Normal Q-Q plot | Systematic tail departures | Possible nonnormal tails or unusual observations |
 | Time, subject, or collection information | Repeated measures, clustering, or serial pattern | Independence may fail |
 
-The Q-Q reference line need not literally be $y=x$; it accommodates location and scale. A reasonable-looking plot does not prove all conditions. Independence also requires knowledge of how the data were collected.
 
-![Four diagnostic illustrations. Panel A shows random residual scatter around zero with roughly constant spread. Panel B shows a curved residual pattern. Panel C shows increasing residual spread. Panel D is a normal Q-Q plot with systematic departures in both tails.](diagnostic_examples.svg){width=100%}
 
-For logistic regression, raw residuals do not have constant variance and are not expected to be normally distributed. The lectures use **quantile residuals** for diagnostic plots. Appropriately constructed quantile residuals can be compared with a normal reference under a correct model; binary outcomes require randomized quantile residuals. Deviance residuals are another model-specific option.
+For logistic regression, raw residuals do not have constant variance and are not expected to be normally distributed. The lectures use **quantile residuals** for diagnostic plots. 
 
-**Residual vocabulary:** standardized residuals scale raw residuals by an estimated variability; studentized residuals also account for leverage, with externally studentized or jackknife versions estimating error scale after omitting that observation. Deviance residuals relate to likelihood-based model fit. You need to recognize their purpose rather than calculate them.
-
-## Unusual and influential observations
+### Unusual and influential observations
 
 | Term | Meaning |
 |:--|:--|
@@ -346,4 +446,3 @@ For logistic regression, raw residuals do not have constant variance and are not
 | Influence | How much the fitted model changes when an observation is omitted or altered |
 | Cook's distance | A summary measure used to flag potentially influential observations |
 
-A point can have high leverage and a small residual. A point with a large residual need not have high leverage. Influence often combines unusual predictor position and a large residual. Investigate influential observations and compare conclusions; do not delete a point solely because it is inconvenient.
