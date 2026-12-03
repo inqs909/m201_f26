@@ -96,7 +96,7 @@ Don't let data influence the methodology during a study/experiment.
 
 ::: columns
 ::: {.column width="50%"}
-![](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/GeorgeEPBox.jpg/400px-GeorgeEPBox.jpg){fig-alt="An image of George Box" fig-align="center" width="333"}
+![](https://upload.wikimedia.org/wikipedia/commons/a/a2/GeorgeEPBox.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original){fig-alt="An image of George Box" fig-align="center" width="333"}
 :::
 
 ::: {.column width="50%"}
