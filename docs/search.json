@@ -2363,7 +2363,7 @@
     "href": "lectures.html",
     "title": "Lectures",
     "section": "",
-    "text": "Math 201\n\n\n\n\n\n\n\n\n\n\nData Generating Process\n\n\n\n\n\n\n\n\n\n\nCategorical Data\n\n\n\n\n\n\n\n\n\n\nResearch Questions\n\n\n\n\n\n\n\n\n\n\nNumerical Data\n\n\n\n\n\n\n\n\n\n\nDistribution Functions\n\n\n\n\n\n\n\n\n\n\nSimple  Linear Regression\n\n\n\n\n\n\n\n\n\n\nSimple  Logistic Regression\n\n\n\n\n\n\n\n\n\n\nGroup  Models\n\n\n\n\n\n\n\n\n\n\nMultivariable  Regression\n\n\n\n\n\n\n\n\n\n\nSampling Distribution\n\n\n\n\n\n\n\n\n\n\nStatistical Inference\n\n\n\n\n\n\n\n\n\n\nStatistical Inference\n\n\n\n\n\n\n\n\n\n\nStatistical  Modeling\n\n\n\n\n\n\n\n\n\n\nInstalling R and Positron\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Math 201\n\n\n\n\n\n\n\n\n\n\nData Generating Process\n\n\n\n\n\n\n\n\n\n\nCategorical Data\n\n\n\n\n\n\n\n\n\n\nResearch Questions\n\n\n\n\n\n\n\n\n\n\nNumerical Data\n\n\n\n\n\n\n\n\n\n\nDistribution Functions\n\n\n\n\n\n\n\n\n\n\nSimple  Linear Regression\n\n\n\n\n\n\n\n\n\n\nSimple  Logistic Regression\n\n\n\n\n\n\n\n\n\n\nGroup  Models\n\n\n\n\n\n\n\n\n\n\nMultivariable  Regression\n\n\n\n\n\n\n\n\n\n\nSampling Distribution\n\n\n\n\n\n\n\n\n\n\nStatistical Inference\n\n\n\n\n\n\n\n\n\n\nStatistical Inference\n\n\n\n\n\n\n\n\n\n\nStatistical  Modeling\n\n\n\n\n\n\n\n\n\n\nMath 201\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "ec/ec_3.html",
@@ -2998,133 +2998,126 @@
   {
     "objectID": "lectures/15b.html#traditional-statistics",
     "href": "lectures/15b.html#traditional-statistics",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Traditional Statistics",
     "text": "Traditional Statistics\nTraditional Statistics methods can conducted using either linear or logistic regression.\nVisit Here for more information."
   },
   {
     "objectID": "lectures/15b.html#what-is-statistics",
     "href": "lectures/15b.html#what-is-statistics",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "What is Statistics?",
     "text": "What is Statistics?\nIt is the study of variation and randomness!"
   },
   {
     "objectID": "lectures/15b.html#whats-the-goal-of-statistics",
     "href": "lectures/15b.html#whats-the-goal-of-statistics",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "What’s the goal of Statistics?",
     "text": "What’s the goal of Statistics?\n\nINFERENCE\n\n\nUse our sample data to understand the larger population.\n\n\nThe data will tell us how the population generally behaves.\n\n\nThe data will guide us in the differences in units.\n\n\nData will tell us if there is a signal or just noise."
   },
   {
     "objectID": "lectures/15b.html#final-thoughts",
     "href": "lectures/15b.html#final-thoughts",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Final Thoughts",
     "text": "Final Thoughts\n\nWhen conducting a study, literature review and study design are as equally important as statistics.\n\n\nIf you don’t see variability in the data, something is wrong.\n\n\nFocus on consistency in the methodology, not consistency in data.\n\n\nUnderstand that you can be wrong, and that is okay.\n\n\nDon’t let data influence the methodology during a study/experiment."
   },
   {
     "objectID": "lectures/15b.html#statistics-mantra",
     "href": "lectures/15b.html#statistics-mantra",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Statistics Mantra",
     "text": "Statistics Mantra\n\n\n\n\n\n\n\n\nAll models are wrong,\nsome are useful!"
   },
   {
     "objectID": "lectures/15b.html#online-course-evaluation-survey",
     "href": "lectures/15b.html#online-course-evaluation-survey",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Online Course Evaluation Survey",
     "text": "Online Course Evaluation Survey\nPlease fill out the course eval survey from your email."
   },
   {
     "objectID": "lectures/15b.html#final-class-survey",
     "href": "lectures/15b.html#final-class-survey",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Final Class Survey",
     "text": "Final Class Survey\nSurvery"
   },
   {
     "objectID": "lectures/15b.html#data-200",
     "href": "lectures/15b.html#data-200",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Data 200",
-    "text": "Data 200\nIntroduction to Data Science\n\nDr. Catalina Medina\nMW 12-1:15 PM\nMW: 1:30-2:45 PM"
+    "text": "Data 200\nIntroduction to Data Science\n\nDr. Catalina Medina\nT/TH 1:30-2:45 PM\nT/TH: 3-4:15 PM"
   },
   {
     "objectID": "lectures/15b.html#data-213",
     "href": "lectures/15b.html#data-213",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Data 213",
-    "text": "Data 213\nProgramming for Data Science\n\nDr. Alona Kryshchenko\nTTH 3-4:15 PM"
-  },
-  {
-    "objectID": "lectures/15b.html#data-260",
-    "href": "lectures/15b.html#data-260",
-    "title": "Installing R and Positron",
-    "section": "Data 260",
-    "text": "Data 260\nMath for Data Science\n\nDr. Cindy Wyels\nMW: 10-11:50 AM"
+    "text": "Data 213\nProgramming for Data Science\n\nDr. Alona Kryshchenko\nM/W 12-1:15 PM"
   },
   {
     "objectID": "lectures/15b.html#installing-r",
     "href": "lectures/15b.html#installing-r",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Installing R",
     "text": "Installing R\nhttps://cloud.r-project.org/"
   },
   {
     "objectID": "lectures/15b.html#installing-visual-c-redistributable-windows",
     "href": "lectures/15b.html#installing-visual-c-redistributable-windows",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Installing Visual C++ Redistributable (Windows)",
     "text": "Installing Visual C++ Redistributable (Windows)\nhttps://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version"
   },
   {
     "objectID": "lectures/15b.html#installing-rstudio",
     "href": "lectures/15b.html#installing-rstudio",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Installing RStudio",
     "text": "Installing RStudio\nhttps://positron.posit.co/install.html"
   },
   {
     "objectID": "lectures/15b.html#positron-layout-1",
     "href": "lectures/15b.html#positron-layout-1",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Positron Layout",
     "text": "Positron Layout\n\nScripts\nConsole\nEnvironment\nFiles\nEverything else"
   },
   {
     "objectID": "lectures/15b.html#tidyverse",
     "href": "lectures/15b.html#tidyverse",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Tidyverse",
     "text": "Tidyverse\n\ninstall.packages(\"tidyverse\")"
   },
   {
     "objectID": "lectures/15b.html#csucistats",
     "href": "lectures/15b.html#csucistats",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "csucistats",
     "text": "csucistats\n\ninstall.packages('csucistats', \n                 repos = c('https://inqs909.r-universe.dev', \n                           'https://cloud.r-project.org'))"
   },
   {
     "objectID": "lectures/15b.html#other-packages",
     "href": "lectures/15b.html#other-packages",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Other Packages",
     "text": "Other Packages\n\ninstall.packages(c(\"ggthemes\", \"statmod\", \"car\", \"ggtext\", \"ggpubr\", \"lmtest\", \"rms\", \"palmerpenguins\"))"
   },
   {
     "objectID": "lectures/15b.html#load-packages",
     "href": "lectures/15b.html#load-packages",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Load Packages",
     "text": "Load Packages\n\nlibrary(tidyverse)\nlibrary(csucistats)\nlibrary(ggthemes)\nlibrary(ggtext)\nlibrary(ggpubr)\nlibrary(ThemePark)\nlibrary(car)\nlibrary(lmtest)\nlibrary(rms)\nlibrary(palmerpenguins)"
   },
   {
     "objectID": "lectures/15b.html#downloading-data",
     "href": "lectures/15b.html#downloading-data",
-    "title": "Installing R and Positron",
+    "title": "Math 201",
     "section": "Downloading Data",
     "text": "Downloading Data\n\nu1 &lt;- \"https://www.inqs.info/p/plotathon/owenWilsonWows.csv\"\nu2 &lt;- \"https://www.inqs.info/p/plotathon/owenWilsonWows.xlsx\"\n\ndownload.file(u1,\n              file.path(getwd(), basename(u1)))\ndownload.file(u2,\n              file.path(getwd(), basename(u2)))"
   },
